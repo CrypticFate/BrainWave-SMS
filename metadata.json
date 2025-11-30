@@ -1,0 +1,5 @@
+{
+  "name": "BrainWave SMS",
+  "description": "A zero-friction, rapid-fire SMS quiz platform built on the Applink API. Users compete in hourly trivia contests via simple SMS interactions without needing data plans.",
+  "requestFramePermissions": []
+}
