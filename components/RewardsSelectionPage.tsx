@@ -1,10 +1,11 @@
 import React from 'react';
-import { Zap, Gift, Trophy, ArrowLeft, BookOpen, GraduationCap, Sparkles, Star, ChevronRight } from 'lucide-react';
+import { Zap, Gift, Trophy, ArrowLeft, BookOpen, GraduationCap, Sparkles, Star, ChevronRight, Bot } from 'lucide-react';
 
 interface RewardsSelectionPageProps {
   onBack: () => void;
   onSelectCourses: () => void;
   onSelectBooks: () => void;
+  onSelectAI: () => void;
   userPoints?: number;
 }
 
@@ -12,6 +13,7 @@ export const RewardsSelectionPage: React.FC<RewardsSelectionPageProps> = ({
   onBack, 
   onSelectCourses, 
   onSelectBooks,
+  onSelectAI,
   userPoints = 2450 
 }) => {
   return (
@@ -68,12 +70,12 @@ export const RewardsSelectionPage: React.FC<RewardsSelectionPageProps> = ({
       </div>
 
       {/* Selection Cards */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h2 className="text-2xl font-bold text-slate-800 text-center mb-12">
           Choose Your Reward Category
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Courses Card */}
           <button
             onClick={onSelectCourses}
@@ -185,6 +187,62 @@ export const RewardsSelectionPage: React.FC<RewardsSelectionPageProps> = ({
               </div>
             </div>
           </button>
+
+          {/* AI Services Card */}
+          <button
+            onClick={onSelectAI}
+            className="group relative bg-white rounded-3xl border-2 border-slate-200 shadow-lg hover:shadow-2xl hover:border-violet-300 transition-all duration-300 overflow-hidden text-left"
+          >
+            {/* Gradient Background */}
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 via-pink-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            
+            {/* Content */}
+            <div className="relative p-8">
+              {/* Icon */}
+              <div className="w-20 h-20 bg-gradient-to-br from-violet-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-violet-200 group-hover:scale-110 transition-transform duration-300">
+                <Bot className="w-10 h-10 text-white" />
+              </div>
+              
+              {/* Title & Description */}
+              <h3 className="text-2xl font-bold text-slate-800 mb-3 flex items-center gap-3">
+                AI Services
+                <ChevronRight className="w-6 h-6 text-violet-500 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-slate-600 mb-6">
+                Get premium subscriptions to ChatGPT, Claude, Gemini, Perplexity, and more AI services for 1 month to 1 year!
+              </p>
+              
+              {/* Features */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center">
+                    <Star className="w-3 h-3 text-emerald-600" />
+                  </div>
+                  <span>ChatGPT, Claude, Gemini & more</span>
+                </div>
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="w-6 h-6 bg-violet-100 rounded-full flex items-center justify-center">
+                    <Sparkles className="w-3 h-3 text-violet-600" />
+                  </div>
+                  <span>1 Month, 6 Months, or 1 Year plans</span>
+                </div>
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <div className="w-6 h-6 bg-pink-100 rounded-full flex items-center justify-center">
+                    <Gift className="w-3 h-3 text-pink-600" />
+                  </div>
+                  <span>Save up to 17% on annual plans</span>
+                </div>
+              </div>
+              
+              {/* CTA */}
+              <div className="mt-8 flex items-center justify-between">
+                <span className="text-violet-600 font-semibold">Browse AI Services</span>
+                <div className="w-10 h-10 bg-violet-100 rounded-full flex items-center justify-center group-hover:bg-violet-600 transition-colors">
+                  <ChevronRight className="w-5 h-5 text-violet-600 group-hover:text-white transition-colors" />
+                </div>
+              </div>
+            </div>
+          </button>
         </div>
 
         {/* How It Works */}
@@ -210,7 +268,7 @@ export const RewardsSelectionPage: React.FC<RewardsSelectionPageProps> = ({
                 <Gift className="w-7 h-7 text-amber-600" />
               </div>
               <h3 className="font-bold text-slate-800 mb-2">3. Choose Reward</h3>
-              <p className="text-slate-500 text-sm">Select from courses or books</p>
+              <p className="text-slate-500 text-sm">Select from courses, books, or AI</p>
             </div>
             <div className="text-center">
               <div className="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -223,21 +281,25 @@ export const RewardsSelectionPage: React.FC<RewardsSelectionPageProps> = ({
         </div>
 
         {/* Stats */}
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="mt-12 grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
             <p className="text-3xl font-bold text-indigo-600">50+</p>
-            <p className="text-sm text-slate-500">Courses Available</p>
+            <p className="text-sm text-slate-500">Courses</p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
             <p className="text-3xl font-bold text-amber-600">100+</p>
-            <p className="text-sm text-slate-500">Books Available</p>
+            <p className="text-sm text-slate-500">Books</p>
+          </div>
+          <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
+            <p className="text-3xl font-bold text-violet-600">8+</p>
+            <p className="text-sm text-slate-500">AI Services</p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
             <p className="text-3xl font-bold text-emerald-600">45%</p>
             <p className="text-sm text-slate-500">Max Discount</p>
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-4 text-center">
-            <p className="text-3xl font-bold text-purple-600">10K+</p>
+            <p className="text-3xl font-bold text-pink-600">10K+</p>
             <p className="text-sm text-slate-500">Rewards Claimed</p>
           </div>
         </div>

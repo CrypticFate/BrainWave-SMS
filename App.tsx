@@ -5,6 +5,7 @@ import { UserDashboard } from './components/UserDashboard';
 import { RewardsSelectionPage } from './components/RewardsSelectionPage';
 import { CoursesRewardsPage } from './components/CoursesRewardsPage';
 import { BooksRewardsPage } from './components/BooksRewardsPage';
+import { AIServicesRewardsPage } from './components/AIServicesRewardsPage';
 import { ViewState } from './types';
 import { authService } from './services/authService';
 
@@ -26,6 +27,9 @@ function App() {
     }
     if (path === '/rewards/books') {
       return ViewState.REWARDS_BOOKS;
+    }
+    if (path === '/rewards/ai') {
+      return ViewState.REWARDS_AI;
     }
     if (path === '/login') {
       return authService.isLoggedIn() ? ViewState.USER_DASHBOARD : ViewState.LANDING;
@@ -66,6 +70,10 @@ function App() {
     navigateTo(ViewState.REWARDS_BOOKS, '/rewards/books');
   };
 
+  const handleGoToAI = () => {
+    navigateTo(ViewState.REWARDS_AI, '/rewards/ai');
+  };
+
   const handleBackToRewards = () => {
     navigateTo(ViewState.REWARDS, '/rewards');
   };
@@ -99,6 +107,7 @@ function App() {
           onBack={handleBackToHome} 
           onSelectCourses={handleGoToCourses}
           onSelectBooks={handleGoToBooks}
+          onSelectAI={handleGoToAI}
         />
       )}
       {view === ViewState.REWARDS_COURSES && (
@@ -106,6 +115,9 @@ function App() {
       )}
       {view === ViewState.REWARDS_BOOKS && (
         <BooksRewardsPage onBack={handleBackToRewards} />
+      )}
+      {view === ViewState.REWARDS_AI && (
+        <AIServicesRewardsPage onBack={handleBackToRewards} />
       )}
     </>
   );
