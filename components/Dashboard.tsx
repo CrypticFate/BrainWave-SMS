@@ -343,55 +343,55 @@ export const Dashboard: React.FC<DashboardProps> = ({ onLogout }) => {
   return (
     <div className="flex h-screen bg-slate-50">
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 text-white flex flex-col">
-        <div className="p-6 border-b border-slate-800">
+      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
+        <div className="p-6 border-b border-slate-100">
           <button 
             onClick={onLogout}
-            className="text-xl font-bold flex items-center gap-2 hover:text-indigo-400 transition-colors"
+            className="text-xl font-bold flex items-center gap-2 text-slate-800 hover:text-indigo-600 transition-colors"
           >
-            <Activity className="text-indigo-400" />
+            <Activity className="text-indigo-600" />
             BrainWave CP
           </button>
         </div>
-        <nav className="flex-1 p-4 space-y-2">
+        <nav className="flex-1 p-4 space-y-1">
           <button 
             onClick={() => setActiveTab('overview')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'overview' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'overview' ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
           >
             <LayoutDashboard size={20} />
             Overview
           </button>
           <button 
             onClick={() => setActiveTab('quiz')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'quiz' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'quiz' ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
           >
             <MessageSquarePlus size={20} />
             Quiz Manager
           </button>
           <button 
             onClick={() => setActiveTab('users')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'users' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'users' ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
           >
             <Users size={20} />
             User Management
           </button>
           <button 
             onClick={() => setActiveTab('ranking')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'ranking' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'ranking' ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
           >
             <Trophy size={20} />
             Rankings
           </button>
           <button 
             onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'settings' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${activeTab === 'settings' ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
           >
             <Settings size={20} />
             Settings
           </button>
         </nav>
-        <div className="p-4 border-t border-slate-800">
-          <button onClick={onLogout} className="flex items-center gap-2 text-slate-400 hover:text-red-400 transition-colors">
+        <div className="p-4 border-t border-slate-100">
+          <button onClick={onLogout} className="flex items-center gap-2 text-slate-500 hover:text-red-500 transition-colors">
             <LogOut size={18} /> Logout
           </button>
         </div>
@@ -725,7 +725,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onLogout }) => {
                             {q.status === 'PENDING' && (
                                 <button 
                                   onClick={() => broadcastNow(q)}
-                                  className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shadow-lg shadow-slate-900/10"
+                                  className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors whitespace-nowrap shadow-sm"
                                 >
                                     <Send size={16} /> Broadcast
                                 </button>
@@ -864,10 +864,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ onLogout }) => {
                      </div>
                   </div>
 
-                  <div className="bg-gradient-to-br from-indigo-600 to-purple-700 p-8 rounded-2xl shadow-lg text-white">
-                      <h3 className="text-2xl font-bold mb-2">Pro Tip</h3>
-                      <p className="text-indigo-100 mb-6">Engagement increases by 40% when winners are announced before 10 AM.</p>
-                      <div className="flex items-center gap-2 text-sm bg-white/10 p-3 rounded-lg backdrop-blur-sm">
+                  <div className="bg-indigo-50 p-8 rounded-2xl border border-indigo-100">
+                      <h3 className="text-2xl font-bold mb-2 text-indigo-900">Pro Tip</h3>
+                      <p className="text-indigo-700 mb-6">Engagement increases by 40% when winners are announced before 10 AM.</p>
+                      <div className="flex items-center gap-2 text-sm bg-white p-3 rounded-lg border border-indigo-100 text-indigo-600">
                           <Clock size={16} />
                           <span>Next auto-broadcast: <strong>Tomorrow 09:00 AM</strong></span>
                       </div>

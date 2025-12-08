@@ -11,7 +11,8 @@ import {
   ShieldCheck, 
   HelpCircle, 
   ArrowRight,
-  Target
+  Target,
+  Gift
 } from 'lucide-react';
 import { applinkService } from '../services/applinkService';
 import { SubscriptionStep, UserLeaderboard, QuizCategory } from '../types';
@@ -39,9 +40,10 @@ const FAQS = [
 
 interface LandingPageProps {
   onLogin: () => void;
+  onRewards: () => void;
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onRewards }) => {
   const [step, setStep] = useState<SubscriptionStep>(SubscriptionStep.INPUT_DETAILS);
   const [phone, setPhone] = useState('');
   const [category, setCategory] = useState<QuizCategory>(QuizCategory.GENERAL);
@@ -103,11 +105,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin }) => {
           </div>
           <div className="flex items-center gap-6">
             <button onClick={scrollToSubscribe} className="hidden md:block text-sm text-slate-300 hover:text-white transition-colors">Play Now</button>
+            <button onClick={onRewards} className="hidden md:flex text-sm text-slate-300 hover:text-white transition-colors items-center gap-1">
+              <Gift size={16} /> 
+              Rewards
+            </button>
             <button 
               onClick={onLogin}
               className="text-sm px-4 py-2 rounded-full border border-slate-600 hover:bg-white hover:text-slate-900 transition-all font-medium"
             >
-              Admin Login
+              Login
             </button>
           </div>
         </div>
