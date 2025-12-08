@@ -162,7 +162,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onLogout }) => {
       setIsGenerating(true);
       
       try {
-          const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+          const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
           const response = await ai.models.generateContent({
               model: "gemini-2.5-flash",
               contents: `Generate ${aiParams.count} ${aiParams.difficulty} difficulty trivia questions about "${aiParams.topic}". 
